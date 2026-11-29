@@ -97,6 +97,26 @@ if (!existsSync(manifestPath)) {
     if (!/^\d+\.\d+\.\d+\+agy\.\d+$/.test(manifest.version ?? "")) {
       fail(`plugin.json version ${JSON.stringify(manifest.version)} must match <upstream>+agy.<rev> (SemVer build metadata, not pre-release)`);
     }
+    const upstreamMetaPath = join(ROOT, "upstream", "UPSTREAM.json");
+    if (existsSync(upstreamMetaPath)) {
+      const upVer = JSON.parse(readFileSync(upstreamMetaPath, "utf8")).version;
+      if (upVer && !String(manifest.version ?? "").startsWith(`${upVer}+agy.`)) {
+        fail(`plugin.json version ${JSON.stringify(manifest.version)} does not match upstream/UPSTREAM.json (${upVer})`);
+      }
+      if (upVer && !String(manifest.description ?? "").includes(`pstack ${upVer}`)) {
+        fail(`plugin.json description does not mention upstream version ${upVer}: ${JSON.stringify(manifest.description)}`);
+      }
+      for (const [relDoc, expected] of [
+        ["pstack/README.md", `upstream pstack \`${upVer}\``],
+        ["README.md", `(\`${upVer}\`, MIT,`],
+        ["README.ko.md", `(\`${upVer}\`, MIT,`],
+      ]) {
+        const docPath = join(ROOT, relDoc);
+        if (existsSync(docPath) && !readFileSync(docPath, "utf8").includes(expected)) {
+          fail(`${relDoc} does not match upstream version ${upVer} (expected ${JSON.stringify(expected)})`);
+        }
+      }
+    }
     if (!manifest.logo || !existsSync(join(PLUGIN, manifest.logo))) {
       fail(`plugin.json logo missing on disk: ${JSON.stringify(manifest.logo)}`);
     }

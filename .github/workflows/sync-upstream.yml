@@ -61,7 +61,7 @@ jobs:
           }
           EOF
 
-          # Update overlay/plugin.json version: <upstream>+agy.1 (or increment rev if upstream version unchanged).
+          # Update overlay/plugin.json and versioned README headers: <upstream>+agy.1 (or increment rev if upstream version unchanged).
           NEXT_PORT_VERSION="$(node -e '
             const fs = require("fs");
             const upVer = process.argv[1];
@@ -69,7 +69,17 @@ jobs:
             const m = String(pkg.version || "").match(/^(\d+\.\d+\.\d+)\+agy\.(\d+)$/);
             const next = (m && m[1] === upVer) ? `${upVer}+agy.${Number(m[2]) + 1}` : `${upVer}+agy.1`;
             pkg.version = next;
+            pkg.description = String(pkg.description || "").replace(/pstack \d+\.\d+\.\d+/, `pstack ${upVer}`);
             fs.writeFileSync("overlay/plugin.json", JSON.stringify(pkg, null, 2) + "\n");
+            for (const [file, re, rep] of [
+              ["overlay/README.md", /upstream pstack \x60\d+\.\d+\.\d+\x60/, `upstream pstack \x60${upVer}\x60`],
+              ["README.md", /\(\x60\d+\.\d+\.\d+\x60, MIT,/, `(\x60${upVer}\x60, MIT,`],
+              ["README.ko.md", /\(\x60\d+\.\d+\.\d+\x60, MIT,/, `(\x60${upVer}\x60, MIT,`],
+            ]) {
+              if (fs.existsSync(file)) {
+                fs.writeFileSync(file, fs.readFileSync(file, "utf8").replace(re, rep));
+              }
+            }
             console.log(next);
           ' "$UP_VERSION")"
 
@@ -119,7 +129,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git checkout -B "$BRANCH"
-          git add upstream overlay/plugin.json pstack
+          git add upstream overlay/plugin.json overlay/README.md README.md README.ko.md pstack
           git commit -m "chore(upstream): sync pstack ${{ steps.fetch.outputs.up_version }} (${{ steps.fetch.outputs.up_commit }})"
           git push --force origin "$BRANCH"
 

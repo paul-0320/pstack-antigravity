@@ -2,7 +2,7 @@
 
 [English](./README.md) | **한국어**
 
-> [pstack](https://github.com/cursor/plugins/tree/main/pstack)(`0.15.48`, MIT, [Lauren Tan / poteto](https://x.com/poteto))의 **비공식 Google Antigravity 포트**다. 업스트림 `pstack`은 Cursor와 Claude Code만 지원하고 Google Antigravity(`agy`)는 지원하지 않는다. 이 저장소는 업스트림 원본에서 하드코딩 경로와 외부 의존성을 제거한 Antigravity용 플러그인을 자동 생성하고 검증한다.
+> [pstack](https://github.com/cursor/plugins/tree/main/pstack)(`0.15.49`, MIT, [Lauren Tan / poteto](https://x.com/poteto))의 **비공식 Google Antigravity 포트**다. 업스트림 `pstack`은 Cursor와 Claude Code만 지원하고 Google Antigravity(`agy`)는 지원하지 않는다. 이 저장소는 업스트림 원본에서 하드코딩 경로와 외부 의존성을 제거한 Antigravity용 플러그인을 자동 생성하고 검증한다.
 
 ## 주요 특징
 
@@ -56,7 +56,7 @@ agy plugin validate https://github.com/paul-0320/pstack-antigravity/tree/main/ps
 
 `.github/workflows/sync-upstream.yml`이 매일 `03:00 UTC`(한국 시각 `12:00`) 또는 **Actions** 탭의 **Run workflow** 실행 시 `cursor/plugins/pstack` 최신본을 확인한다.
 
-- 업스트림 변경이 있고 `build-antigravity-pstack.mjs`와 `lint-port.mjs`가 통과하면 `upstream/pstack/`, `overlay/plugin.json`, `pstack/`을 갱신하는 Pull Request를 자동으로 연다.
+- 업스트림 변경이 있고 `build-antigravity-pstack.mjs`와 `lint-port.mjs`가 통과하면 `upstream/pstack/`, `overlay/plugin.json`, `overlay/README.md`, `README.md`, `README.ko.md`, `pstack/`을 갱신하는 Pull Request를 자동으로 연다.
 - 업스트림에 매핑이 빠진 새 Cursor 도구나 깨진 링크가 추가되면 실패 원인을 담은 GitHub Issue를 자동으로 열어 어댑터 수정 지점을 알려 준다.
 
 ### 수동 동기화 (로컬 `upstream` 브랜치)

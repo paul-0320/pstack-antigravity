@@ -2,7 +2,7 @@
 
 **English** | [한국어](./README.ko.md)
 
-> **Unofficial Antigravity port** of [pstack](https://github.com/cursor/plugins/tree/main/pstack) (`0.15.48`, MIT, [Lauren Tan / poteto](https://x.com/poteto)). Upstream `pstack` supports Cursor and Claude Code, not Google Antigravity (`agy`). This repository builds and verifies a clean, relocatable Antigravity plugin from upstream sources.
+> **Unofficial Antigravity port** of [pstack](https://github.com/cursor/plugins/tree/main/pstack) (`0.15.49`, MIT, [Lauren Tan / poteto](https://x.com/poteto)). Upstream `pstack` supports Cursor and Claude Code, not Google Antigravity (`agy`). This repository builds and verifies a clean, relocatable Antigravity plugin from upstream sources.
 
 ## Highlights
 
@@ -56,7 +56,7 @@ agy plugin validate https://github.com/paul-0320/pstack-antigravity/tree/main/ps
 
 `.github/workflows/sync-upstream.yml` checks `cursor/plugins/pstack` every day at `03:00 UTC` (and on manual **Run workflow**):
 
-- If upstream changed and `build-antigravity-pstack.mjs` + `lint-port.mjs` pass, it opens a pull request updating `upstream/pstack/`, `overlay/plugin.json`, and `pstack/`.
+- If upstream changed and `build-antigravity-pstack.mjs` + `lint-port.mjs` pass, it opens a pull request updating `upstream/pstack/`, `overlay/plugin.json`, `overlay/README.md`, `README.md`, `README.ko.md`, and `pstack/`.
 - If upstream introduced an unmapped Cursor tool name or broken link, it opens an issue with the exact failing check so the adapter can be updated before merging.
 
 ### Manual (local vendor branch)
