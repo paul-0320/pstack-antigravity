@@ -2,7 +2,7 @@
 
 [English](./README.md) | **한국어**
 
-> [pstack](https://github.com/cursor/plugins/tree/main/pstack)(`0.15.49`, MIT, [Lauren Tan / poteto](https://x.com/poteto))의 **비공식 Google Antigravity 포트**다. 업스트림 `pstack`은 Cursor와 Claude Code만 지원하고 Google Antigravity(`agy`)는 지원하지 않는다. 이 저장소는 업스트림 원본에서 하드코딩 경로와 외부 의존성을 제거한 Antigravity용 플러그인을 자동 생성하고 검증한다.
+> [pstack](https://github.com/cursor/plugins/tree/main/pstack)(`0.15.50`, MIT, [Lauren Tan / poteto](https://x.com/poteto))의 **비공식 Google Antigravity 포트**다. 업스트림 `pstack`은 Cursor와 Claude Code만 지원하고 Google Antigravity(`agy`)는 지원하지 않는다. 이 저장소는 업스트림 원본에서 하드코딩 경로와 외부 의존성을 제거한 Antigravity용 플러그인을 자동 생성하고 검증한다.
 
 ## 주요 특징
 

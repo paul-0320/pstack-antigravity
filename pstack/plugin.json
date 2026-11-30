@@ -1,8 +1,8 @@
 {
   "name": "pstack",
   "displayName": "pstack",
-  "version": "0.15.49+agy.1",
-  "description": "Unofficial Antigravity port of pstack 0.15.49 (MIT, Lauren Tan). Rigorous agent workflows you can parallelize with confidence.",
+  "version": "0.15.50+agy.1",
+  "description": "Unofficial Antigravity port of pstack 0.15.50 (MIT, Lauren Tan). Rigorous agent workflows you can parallelize with confidence.",
   "author": {
     "name": "Lauren Tan"
   },

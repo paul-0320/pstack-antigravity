@@ -1,6 +1,6 @@
 # pstack (Unofficial Antigravity Port)
 
-> **Unofficial community port.** Upstream [pstack](https://github.com/cursor/plugins/tree/main/pstack) is created and maintained by [Lauren Tan (poteto)](https://x.com/poteto) under the [MIT License](./LICENSE). This directory is generated from upstream pstack `0.15.49` for Google Antigravity (`agy`), because upstream does not ship an Antigravity harness target.
+> **Unofficial community port.** Upstream [pstack](https://github.com/cursor/plugins/tree/main/pstack) is created and maintained by [Lauren Tan (poteto)](https://x.com/poteto) under the [MIT License](./LICENSE). This directory is generated from upstream pstack `0.15.50` for Google Antigravity (`agy`), because upstream does not ship an Antigravity harness target.
 
 ## What this plugin ships
 
